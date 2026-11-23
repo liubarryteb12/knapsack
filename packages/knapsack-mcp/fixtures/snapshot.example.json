@@ -1,23 +1,23 @@
 {
   "format": "workspace-snapshot.v1",
   "schemaVersion": 1,
-  "createdAt": "2026-11-22T02:50:46.733Z",
+  "createdAt": "2026-11-23T15:33:51.876Z",
   "source": "knapsack",
   "ideas": [
     {
-      "id": "lVQjnxokXn",
+      "id": "kM3V9BgarI",
       "title": "先想清楚选题",
       "raw": "",
       "status": "raw",
       "tags": [],
       "source": "manual",
-      "createdAt": "2026-11-22T02:50:46.733Z",
-      "updatedAt": "2026-11-22T02:50:46.733Z"
+      "createdAt": "2026-11-23T15:33:51.876Z",
+      "updatedAt": "2026-11-23T15:33:51.876Z"
     }
   ],
   "goals": [
     {
-      "id": "zO3ccNYaO9",
+      "id": "6VDYfUaGRy",
       "title": "写完毕业论文",
       "why": "必须毕业",
       "successCriteria": "",
@@ -26,14 +26,14 @@
       "status": "active",
       "priority": 2,
       "source": "manual",
-      "createdAt": "2026-11-22T02:50:46.733Z",
-      "updatedAt": "2026-11-22T02:50:46.733Z"
+      "createdAt": "2026-11-23T15:33:51.876Z",
+      "updatedAt": "2026-11-23T15:33:51.876Z"
     }
   ],
   "milestones": [
     {
-      "id": "MDgmRuzI0j",
-      "goalId": "zO3ccNYaO9",
+      "id": "YA0Y977JZV",
+      "goalId": "6VDYfUaGRy",
       "title": "文献综述",
       "acceptance": "综述初稿被导师认可",
       "status": "active",
@@ -42,20 +42,20 @@
   ],
   "tasks": [
     {
-      "id": "gYMW8pG672",
-      "milestoneId": "MDgmRuzI0j",
+      "id": "7rX3jwUhgN",
+      "milestoneId": "YA0Y977JZV",
       "title": "读 10 篇核心文献",
       "detail": "",
       "estimate": "L",
       "status": "doing",
       "order": 0,
-      "roleId": "6ERQaverAp",
+      "roleId": "G6gNNwfz6y",
       "boardOrder": 0,
       "boardPriority": 1
     },
     {
-      "id": "C4mzj6fSWs",
-      "milestoneId": "MDgmRuzI0j",
+      "id": "zobMwvPZO6",
+      "milestoneId": "YA0Y977JZV",
       "title": "写综述初稿",
       "detail": "",
       "estimate": "L",
@@ -65,8 +65,8 @@
   ],
   "cycles": [
     {
-      "id": "oZ5rcIYAt2",
-      "goalId": "zO3ccNYaO9",
+      "id": "RCtB-YJnQr",
+      "goalId": "6VDYfUaGRy",
       "label": "12月冲刺",
       "startDate": "2026-12-01",
       "endDate": "2026-12-31",
@@ -75,14 +75,14 @@
   ],
   "roles": [
     {
-      "id": "6ERQaverAp",
+      "id": "G6gNNwfz6y",
       "name": "研究助手",
       "tier": "specialist",
       "charter": "检索文献并整理笔记",
       "maxDoing": 2,
       "active": true,
-      "createdAt": "2026-11-22T02:50:46.733Z",
-      "updatedAt": "2026-11-22T02:50:46.733Z"
+      "createdAt": "2026-11-23T15:33:51.876Z",
+      "updatedAt": "2026-11-23T15:33:51.876Z"
     }
   ],
   "prompts": [
@@ -103,7 +103,7 @@
           "summary"
         ]
       },
-      "updatedAt": 1795315846733
+      "updatedAt": 1795448031876
     }
   ]
 }

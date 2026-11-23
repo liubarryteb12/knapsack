@@ -16,9 +16,11 @@ import {
   buildImportPlan,
   commitImport,
   findPreviousImport,
+  listImports,
   loadLocalSnapshot,
   parseGoalPackText,
 } from '../src/mods/mod-goals/services/parseGoalPack'
+import { PROMPT_VERSION } from '../src/mods/mod-goals/prompts'
 
 let failed = 0
 function check(name: string, cond: boolean) {
@@ -276,8 +278,22 @@ async function main() {
   const previous = await findPreviousImport(plan1.idempotencyKey)
   check('导入记录可查询', previous !== undefined)
 
+  check('提示词版本为 3', PROMPT_VERSION === 3)
+  await commitImport(plan1, { promptVersion: PROMPT_VERSION })
+  const versioned = (await listImports(50)).filter(
+    (record) => record.idempotencyKey === plan1.idempotencyKey,
+  )
+  check(
+    '导入记录写入 promptVersion 3',
+    versioned.some((record) => record.promptVersion === 3),
+  )
+
   const samePlan = await buildImportPlan(goalPackSchema.parse(fullPack()), await loadLocalSnapshot())
   check('同包幂等键一致', samePlan.idempotencyKey === plan1.idempotencyKey)
+  check(
+    '第二次导入可识别为重复',
+    (await findPreviousImport(samePlan.idempotencyKey)) !== undefined,
+  )
 
   const goalId = plan1.goals[0]!.id
   await db.table('mod_goals_goals').update(goalId, { status: 'active' })
@@ -302,6 +318,10 @@ async function main() {
   trimmed.goals[0]!.milestones = []
   const plan4 = await buildImportPlan(goalPackSchema.parse(trimmed), await loadLocalSnapshot())
   check('未包含的里程碑与任务被计数', plan4.missing.milestones === 1 && plan4.missing.tasks === 1)
+  check(
+    '缺失项给出不删除提示',
+    plan4.warnings.some((warning) => warning.includes('导入不会删除它们')),
+  )
   await commitImport(plan4)
   const finalLocal = await loadLocalSnapshot()
   check('导入不删除本地已有项', finalLocal.milestones.length === 1 && finalLocal.tasks.length === 1)

@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { NButton, NInput, NPopconfirm, NProgress, NSelect, NTag, useMessage } from 'naive-ui'
-import { ArrowLeft, Target, Trash2 } from '@lucide/vue'
+import { ArrowLeft, Sparkles, Target, Trash2 } from '@lucide/vue'
 import UiEmptyState from '../../components/ui/UiEmptyState.vue'
 import MilestoneList from './components/MilestoneList.vue'
+import AiWizardModal from './components/AiWizardModal.vue'
 import { useGoalsStore } from './store'
 import type { Goal, GoalStatus } from './schema'
 
@@ -12,6 +13,7 @@ const route = useRoute()
 const router = useRouter()
 const store = useGoalsStore()
 const message = useMessage()
+const showAi = ref(false)
 
 const goalId = computed(() => String(route.params.id ?? ''))
 const goal = computed<Goal | undefined>(() => store.goalById(goalId.value))
@@ -136,6 +138,10 @@ async function removeGoal() {
             style="width: 130px"
             @update:value="(value: 1 | 2 | 3) => commit({ priority: value })"
           />
+          <n-button size="small" @click="showAi = true">
+            <template #icon><Sparkles :size="16" /></template>
+            AI 再梳理
+          </n-button>
           <n-popconfirm @positive-click="removeGoal">
             <template #trigger>
               <n-button size="small" quaternary type="error" title="删除目标">
@@ -206,6 +212,8 @@ async function removeGoal() {
 
       <h2 class="section-title">里程碑与任务</h2>
       <MilestoneList :goal-id="goal.id" />
+
+      <AiWizardModal v-model:show="showAi" :goal="goal" />
     </template>
   </section>
 </template>
